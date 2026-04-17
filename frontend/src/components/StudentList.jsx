@@ -14,7 +14,7 @@ const StudentList = ({ refreshTrigger, onEdit }) => {
 
     const fetchStudents = async () => {
         try {
-            const response = await axios.get('http://localhost:8080/students');
+            const response = await axios.get('http://localhost:9090/students');
             setStudents(response.data);
         } catch (error) {
             console.error('Error fetching students:', error);
@@ -23,7 +23,7 @@ const StudentList = ({ refreshTrigger, onEdit }) => {
 
     const handleDelete = async (id) => {
         try {
-            await axios.delete(`http://localhost:8080/students/${id}`);
+            await axios.delete(`http://localhost:9090/students/${id}`);
             fetchStudents(); // Ensure the StudentList updates immediately
         } catch (error) {
             console.error('Error deleting student:', error);

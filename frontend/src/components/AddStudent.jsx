@@ -24,10 +24,10 @@ const AddStudent = ({ onStudentAdded, studentToEdit, onStudentUpdated }) => {
         const student = { name, email, course };
         try {
             if (studentToEdit) {
-                await axios.put(`http://localhost:8080/students/${studentToEdit.id}`, student);
+                await axios.put(`http://localhost:9090/students/${studentToEdit.id}`, student);
                 onStudentUpdated();
             } else {
-                await axios.post('http://localhost:8080/students', student);
+                await axios.post('http://localhost:9090/students', student);
                 onStudentAdded();
             }
             setName('');
